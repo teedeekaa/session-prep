@@ -1,4 +1,4 @@
-import { createProgress, makeTicket, pickTraining, restoreProgress } from './study.mjs'
+import { createProgress, englishText, makeTicket, pickTraining, restoreProgress, setEnglishMode } from './study.mjs'
 import { inlineMath, mathSegments, mathTokens } from './math-format.mjs'
 
 const key = 'session-study-progress-v1'
@@ -251,9 +251,9 @@ function backup() {
     if (!file) return
     try {
       const next = restoreProgress(await file.text(), subjects)
-      if (confirm('Заменить текущий прогресс данными из этой копии?') && save(next, message)) {
+      if (confirm('Заменить текущий прогресс и свои английские тексты данными из копии?') && save(next, message)) {
         exam = null
-        message.textContent = 'Прогресс восстановлен.'
+        message.textContent = 'Копия восстановлена.'
       }
     } catch {
       message.textContent = 'Не удалось прочитать копию. Текущий прогресс сохранён.'
@@ -281,19 +281,249 @@ function backup() {
     download.remove()
     setTimeout(() => URL.revokeObjectURL(url), 30000)
   }), button('Восстановить из файла', () => picker.click(), 'secondary'))
-  panel.append(element('p', 'Копия содержит отметки и размеры билетов. Восстановление заменит текущий прогресс.'),
+  panel.append(element('p', 'Копия содержит отметки, размеры билетов и твои варианты английских текстов. Восстановление заменит текущие данные.'),
     actions, picker, message)
   main.append(panel)
 }
 
+const englishModes = {
+  read: 'Чтение полного текста',
+  recall: 'Пересказ по опорам',
+  paragraphs: 'Повторение по абзацам',
+}
+const englishFields = { text: 'Текст', translation: 'Перевод', cues: 'Опорные слова' }
+const updateNotice = 'После изменения основного текста опоры и абзацы нужно заполнить заново вручную.'
+
+const englishPrompt = `Подготовь материалы для устного пересказа английского текста. Сохрани ключевые факты, имена и числа. Используй простые английские фразы, которые легко произнести. Не добавляй сведений, которых нет в исходнике.
+
+Верни семь подписанных блоков:
+1. Основной текст. Напиши связный пересказ по-английски и раздели его на смысловые абзацы. Если я прислал готовый пересказ, сохрани его формулировки.
+2. Перевод основного текста. Переведи блок 1 на русский, сохрани порядок абзацев.
+3. Опорные слова. Перечисли короткие английские слова и фразы из блока 1 в порядке рассказа. Соедини их стрелками.
+4. Пересказ по опорам. Напиши короткий связный английский пересказ по опорам из блока 3.
+5. Перевод пересказа по опорам. Переведи блок 4 на русский.
+6. Пересказы абзацев. Для каждого абзаца блока 1 напиши короткий английский пересказ. Сохрани порядок и отделяй абзацы пустой строкой.
+7. Перевод абзацев. Переведи каждый пересказ из блока 6 на русский. Сохрани количество и порядок абзацев и отделяй их пустой строкой.
+
+Мой исходный текст или готовый пересказ:
+[Вставь сюда текст и укажи, исходник это или готовый пересказ]`
+
+function englishGuide(subject) {
+  heading('Подготовить свой вариант', 'english', 'Английский')
+  const panel = element('section', '', 'sheet english-editor english-guide')
+  panel.append(element('p', 'Шаблон поможет получить из одного текста пересказ, переводы, опорные слова и материал для повторения по абзацам. Готовые блоки можно вставить в редакторы темы.'))
+  const promptLabel = element('label', 'Шаблон для нейросети')
+  const template = element('textarea')
+  template.id = 'english-prompt'
+  template.value = englishPrompt
+  template.readOnly = true
+  template.rows = 7
+  promptLabel.htmlFor = template.id
+  const message = messageLine()
+  panel.append(promptLabel, template, button('Скопировать шаблон', async () => {
+    try {
+      await navigator.clipboard.writeText(englishPrompt)
+      message.textContent = 'Шаблон скопирован.'
+    } catch {
+      template.focus()
+      template.select()
+      message.textContent = 'Шаблон выделен. Выбери «Скопировать».'
+    }
+  }), message)
+  const steps = element('ol')
+  for (const step of [
+    'Вставь шаблон в чат с нейросетью. В конце замени подсказку своим исходным текстом или готовым пересказом и отправь сообщение.',
+    'Выбери тему ниже. Сначала сохрани основной текст и перевод, затем заполни опоры и абзацы. При изменении основного текста эти два режима нужно заполнить заново.',
+  ]) steps.append(element('li', step))
+  const label = element('label', 'Тема')
+  const picker = element('select')
+  picker.id = 'english-guide-topic'
+  label.htmlFor = picker.id
+  for (const topic of subject.cards) {
+    const option = element('option', topic.question)
+    option.value = topic.id
+    picker.append(option)
+  }
+  const editors = element('ol', '', 'english-guide-editors')
+  const links = [
+    ['read', 'В «Текст» вставь блок 1, в «Перевод» — блок 2.'],
+    ['recall', 'В «Опорные слова» вставь блок 3, в «Пересказ по этим опорам» — блок 4, в «Перевод» — блок 5.'],
+    ['paragraphs', 'В «Текст» вставь блок 6, в «Перевод» — блок 7. Сохрани пустые строки между абзацами.'],
+  ].map(([mode, description]) => {
+    const item = element('li')
+    const entry = link(englishModes[mode], 'english/' + mode + '/' + picker.value + '/edit')
+    item.append(entry, element('p', description))
+    editors.append(item)
+    return { entry, mode }
+  })
+  picker.addEventListener('change', () => {
+    for (const { entry, mode } of links) entry.href = '#english/' + mode + '/' + picker.value + '/edit'
+  })
+  panel.append(steps, label, picker, editors, element('p', 'Готовые тексты сохраняются на этом устройстве.', 'quiet'))
+  main.append(panel)
+}
+
+function englishSection(title, text, collapsed = false) {
+  const section = element(collapsed ? 'details' : 'section', '', 'english-section')
+  section.append(element(collapsed ? 'summary' : 'h2', title))
+  for (const paragraph of text.split(/\n\s*\n/)) section.append(element('p', paragraph))
+  return section
+}
+
+function englishEditor(card, mode, topic, path) {
+  const form = element('form', '', 'sheet english-editor')
+  const message = messageLine()
+  const section = mode === 'read' ? 'reading' : mode
+  const isParagraphs = section === 'paragraphs'
+  const values = isParagraphs
+    ? { text: topic.paragraphs?.map(item => item.text).join('\n\n') ?? '',
+        translation: topic.paragraphs?.map(item => item.translation).join('\n\n') ?? '' }
+    : topic[section] ?? {}
+  const fields = section === 'recall' ? ['cues', 'text', 'translation'] : ['text', 'translation']
+  const inputs = {}
+  if (section === 'reading') form.append(element('p', updateNotice, 'english-warning'))
+  if (isParagraphs) form.append(element('p', 'Разделяй абзацы пустой строкой. В тексте и переводе укажи одинаковое число абзацев в одном порядке.'))
+  for (const field of fields) {
+    const title = field === 'text' && section === 'recall' ? 'Пересказ по этим опорам' : englishFields[field]
+    const label = element('label', title)
+    const input = element('textarea')
+    input.id = 'english-' + field
+    input.value = values[field] ?? ''
+    input.rows = field === 'cues' ? 3 : 7
+    input.required = true
+    label.htmlFor = input.id
+    inputs[field] = input
+    form.append(label, input)
+  }
+  const submit = element('button', 'Сохранить', 'primary')
+  submit.type = 'submit'
+  const actions = element('div', '', 'actions')
+  actions.append(submit, link('Отмена', path, 'secondary'))
+  if (section === 'reading' && Object.hasOwn(progress.english, card.id)) {
+    actions.append(button('Вернуть исходные материалы', () => {
+      if (confirm('Вернуть исходные материалы этой темы во всех трёх режимах?') &&
+          save(state => setEnglishMode(state, card, 'reset'), message)) location.hash = path
+    }, 'secondary'))
+  }
+  form.append(actions, message)
+  form.addEventListener('submit', event => {
+    event.preventDefault()
+    const draft = Object.fromEntries(fields.map(field => [field, inputs[field].value.trim()]))
+    if (fields.some(field => !draft[field])) {
+      message.textContent = 'Заполни все поля.'
+      return
+    }
+    let value = draft
+    if (isParagraphs) {
+      const texts = draft.text.split(/\n\s*\n/)
+      const translations = draft.translation.split(/\n\s*\n/)
+      if (texts.length !== translations.length) {
+        message.textContent = 'В тексте и переводе должно быть одинаковое число абзацев.'
+        return
+      }
+      value = texts.map((text, i) => ({ text, translation: translations[i] }))
+    }
+    if (section === 'reading' && draft.text !== topic.reading.text &&
+        !confirm(updateNotice + ' Сохранить новый текст?')) return
+    if (save(state => setEnglishMode(state, card, section, value), message)) location.hash = path
+  })
+  main.append(form)
+}
+
+function englishScreen(subject, routeMode, selected, editing) {
+  if (routeMode === 'guide') {
+    englishGuide(subject)
+    return
+  }
+  const mode = Object.hasOwn(englishModes, routeMode) ? routeMode : 'read'
+  const card = subject.cards.find(item => item.id === selected)
+  if (!card && !Object.hasOwn(englishModes, routeMode)) {
+    heading(subject.title, 'home', 'Предметы')
+    const nav = element('nav', '', 'menu english-menu')
+    nav.setAttribute('aria-label', 'Способы изучения текста')
+    for (const [id, label] of Object.entries(englishModes)) nav.append(link(label, 'english/' + id, 'secondary'))
+    nav.append(link('Подготовить свой вариант', 'english/guide', 'english-guide-link'))
+    main.append(nav)
+    return
+  }
+  if (!card) {
+    heading(englishModes[mode], 'english', 'Английский')
+    const list = element('ul', '', 'index')
+    for (const topic of subject.cards) {
+      const row = element('li')
+      const entry = link('', 'english/' + mode + '/' + topic.id)
+      entry.append(element('span', topic.question), status(topic))
+      row.append(entry)
+      list.append(row)
+    }
+    main.append(list)
+    return
+  }
+  const path = 'english/' + mode + '/' + card.id
+  const edit = path + '/edit'
+  const topic = englishText(card, progress)
+  heading(card.question, 'english/' + mode, englishModes[mode])
+  if (editing || routeMode === 'edit') {
+    englishEditor(card, mode, topic, path)
+    return
+  }
+  const nav = element('nav', '', 'actions english-modes')
+  nav.setAttribute('aria-label', 'Способы изучения текста')
+  for (const [id, label] of Object.entries(englishModes)) {
+    const item = link(label, 'english/' + id + '/' + card.id, id === mode ? 'primary' : 'secondary')
+    if (id === mode) item.setAttribute('aria-current', 'page')
+    nav.append(item)
+  }
+  main.append(nav)
+  const article = element('article', '', 'sheet english-topic')
+  if (mode === 'read') {
+    article.append(englishSection('Текст для чтения', topic.reading.text),
+      englishSection('Перевод текста', topic.reading.translation, true))
+    for (const extra of card.answer) {
+      if (/^(Словарь|Вопросы для тренировки|Оригинал из учебника)/.test(extra.title)) {
+        const title = /^(Словарь|Вопросы)/.test(extra.title) && Object.hasOwn(progress.english, card.id)
+          ? extra.title + ' к исходному тексту' : extra.title
+        article.append(englishSection(title, extra.paragraphs.join('\n\n'), true))
+      }
+    }
+    if (!topic.recall || !topic.paragraphs) article.append(element('p', updateNotice, 'english-warning'))
+  } else if (mode === 'recall' && topic.recall) {
+    article.append(englishSection('Опорные слова', topic.recall.cues),
+      englishSection('Свериться с пересказом', topic.recall.text, true),
+      englishSection('Перевод пересказа', topic.recall.translation, true))
+  } else if (mode === 'paragraphs' && topic.paragraphs) {
+    const paragraphs = element('ol', '', 'english-paragraphs')
+    for (const [index, item] of topic.paragraphs.entries()) {
+      const entry = element('li')
+      entry.append(element('h2', 'Абзац ' + (index + 1), 'paragraph-title'),
+        englishSection('Свериться с пересказом абзаца', item.text, true),
+        englishSection('Перевод абзаца', item.translation, true))
+      paragraphs.append(entry)
+    }
+    article.append(paragraphs)
+  } else article.append(element('p', updateNotice, 'english-warning'))
+
+  const ready = mode === 'read' || Boolean(topic[mode])
+  const actions = element('div', '', 'actions')
+  const message = messageLine()
+  actions.append(link(ready ? 'Изменить свой вариант' : 'Заполнить вручную', edit, 'secondary'))
+  if (ready) actions.append(button(progress.marks[card.id] === 'learned' ? 'Повторить' : 'Выучил', () => {
+    const value = progress.marks[card.id] === 'learned' ? 'repeat' : 'learned'
+    if (save(state => ({ ...state, marks: { ...state.marks, [card.id]: value } }), message)) render(false)
+  }, 'secondary'))
+  article.append(actions, message)
+  main.append(article)
+}
+
 function render(resetScroll = true) {
-  const [id, mode, card] = location.hash.slice(1).split('/')
+  const [id, mode, card, action] = location.hash.slice(1).split('/')
   const subject = subjects.find(item => item.id === id)
   if (mode !== 'training') training = null
   if (mode !== 'exam') exam = null
   main.replaceChildren()
   if (id === 'backup') backup()
   else if (!subject) home()
+  else if (id === 'english') englishScreen(subject, mode, card, action === 'edit')
   else if (mode === 'all' && subject.cards.some(item => item.id === card)) all(subject, card)
   else if (Object.hasOwn(modes, mode)) {
     heading(modes[mode], id, subject.title)

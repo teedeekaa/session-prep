@@ -1,5 +1,5 @@
 const prefix = 'session-offline-'
-const cacheName = prefix + 'v4'
+const cacheName = prefix + 'v7'
 const files = [
   './index.html',
   './manifest.webmanifest',

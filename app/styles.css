@@ -78,6 +78,15 @@ li + li { margin-top: .5rem; }
 .sheet ul { padding-inline-start: 1.3rem; }
 .answer { border-top: 1px solid var(--rule); padding-top: .75rem; margin-top: 1rem; }
 .answer h3:first-child { margin-top: 0; }
+.answer section + section { margin-top: 1.15rem; }
+.answer-detail h3 { color: #29546e; font-weight: 700; }
+.answer-summary {
+  padding: .8rem 1rem;
+  background: #e8eee1;
+  border-inline-start: 3px solid var(--green);
+  border-radius: .25rem;
+}
+.answer-summary h3 { color: var(--green); font-weight: 750; }
 .answer .formula {
   max-width: 100%;
   overflow: auto;
@@ -88,6 +97,11 @@ li + li { margin-top: .5rem; }
   background: var(--paper);
   font-variant-numeric: lining-nums tabular-nums;
 }
+.formula-inline { font-variant-numeric: lining-nums tabular-nums; }
+.math-function { color: #265775; font-weight: 700; }
+.math-relation { color: #793b58; font-weight: 750; }
+.math-number { color: #79451e; font-weight: 600; }
+.math-variable { color: #244b36; font-weight: 550; font-style: italic; }
 .training-panel {
   position: sticky;
   inset-block-end: 0;

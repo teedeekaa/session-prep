@@ -1,5 +1,5 @@
 import { createProgress, makeTicket, pickTraining, restoreProgress } from './study.mjs'
-import { mathSegments } from './math-format.mjs'
+import { inlineMath, mathSegments, mathTokens } from './math-format.mjs'
 
 const key = 'session-study-progress-v1'
 const subjectIds = ['analysis', 'algebra', 'english', 'history']
@@ -85,19 +85,39 @@ function answer(card) {
   const content = element('div', '', 'answer')
   content.tabIndex = -1
   if (card.source) content.append(element('p', card.source, 'quiet'))
+  const math = card.id.startsWith('analysis-') || card.id.startsWith('algebra-')
   for (const section of card.answer) {
-    content.append(element('h3', section.title))
+    const group = element('section', '', section.title === 'Краткий ответ' ? 'answer-summary' : 'answer-detail')
+    group.append(element('h3', section.title))
     for (const paragraph of section.paragraphs) {
-      const math = card.id.startsWith('analysis-') || card.id.startsWith('algebra-')
       const parts = math ? mathSegments(paragraph) : [{ text: paragraph, formula: false }]
       for (const part of parts) {
-        const block = element('p', part.text, part.formula ? 'formula' : '')
-        if (part.formula) block.tabIndex = 0
-        content.append(block)
+        const block = element('p', '', part.formula ? 'formula' : '')
+        if (part.formula) {
+          block.tabIndex = 0
+          appendMath(block, part.text)
+        } else if (math) {
+          for (const inline of inlineMath(part.text)) {
+            if (inline.formula) {
+              const label = element('span', '', 'formula-inline')
+              appendMath(label, inline.text)
+              block.append(label)
+            } else block.append(inline.text)
+          }
+        } else block.textContent = part.text
+        group.append(block)
       }
     }
+    content.append(group)
   }
   return content
+}
+
+function appendMath(target, text) {
+  for (const token of mathTokens(text)) {
+    if (token.kind) target.append(element('span', token.text, 'math-' + token.kind))
+    else target.append(token.text)
+  }
 }
 
 function home() {

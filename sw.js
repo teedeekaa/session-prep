@@ -1,5 +1,5 @@
 const prefix = 'session-offline-'
-const cacheName = prefix + 'v7'
+const cacheName = prefix + 'v8'
 const files = [
   './index.html',
   './manifest.webmanifest',
@@ -11,6 +11,7 @@ const files = [
   './app/data/algebra.json',
   './app/data/english.json',
   './app/data/history.json',
+  './app/data/history-practice.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',

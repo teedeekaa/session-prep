@@ -171,6 +171,14 @@ input[type=number] {
 .notice:empty { display: none; }
 .english-modes { margin-bottom: .85rem; }
 .english-menu { display: grid; }
+.history-menu, .history-options { display: grid; gap: .65rem; }
+.history-options .secondary { justify-content: flex-start; text-align: left; }
+.history-options .correct-option { background: #dcebdd; border-color: #3f6948; }
+.history-options .wrong-option { background: #f3ddd8; border-color: #8c4c30; }
+.history-feedback { margin-block: 1rem; }
+.history-feedback p { margin-top: .3rem; }
+.history-feedback strong { color: var(--green); }
+.index a .quiet { flex-basis: 100%; }
 .english-guide-link {
   padding: .65rem 1rem;
   border: 1px dashed var(--green);

@@ -11,6 +11,8 @@ let subjects = []
 let progress = createProgress()
 let training = null
 let exam = null
+let historyPractice = null
+let historyQuiz = null
 
 function element(tag, text = '', className = '') {
   const node = document.createElement(tag)
@@ -125,6 +127,12 @@ function home() {
   const grid = element('div', '', 'subjects')
   for (const subject of subjects) {
     const entry = link('', subject.id, 'subject ' + subject.id)
+    if (subject.id === 'history') {
+      entry.append(element('strong', subject.title),
+        element('span', `${historyPractice.quiz.length} тестовый вопрос · ${historyPractice.oral.length} устных карточек`, 'quiet'))
+      grid.append(entry)
+      continue
+    }
     const count = subject.cards.filter(card => progress.marks[card.id] === 'learned').length
     const meter = element('progress')
     meter.max = subject.cards.length
@@ -515,15 +523,126 @@ function englishScreen(subject, routeMode, selected, editing) {
   main.append(article)
 }
 
+function historyChoices(subject, mode) {
+  const choices = element('nav', '', 'menu history-menu')
+  choices.setAttribute('aria-label', 'Разделы истории')
+  choices.append(link('Все шесть разделов', 'history/' + mode + '/all', 'primary'))
+  for (const section of subject.cards) {
+    choices.append(link(section.question, 'history/' + mode + '/' + section.id, 'secondary'))
+  }
+  main.append(choices)
+}
+
+function historyTest(section, questions) {
+  if (historyQuiz?.section !== section) {
+    historyQuiz = { section, deck: makeTicket(questions, questions.length), index: 0, correct: 0, choice: null }
+  }
+  const { deck, index, correct, choice } = historyQuiz
+  const item = deck[index]
+  const panel = element('article', '', 'sheet')
+  if (!item) {
+    panel.append(element('h2', 'Тест завершён'), element('p', `Верных ответов: ${correct} из ${deck.length}.`),
+      button('Начать заново', () => { historyQuiz = null; render() }))
+    main.append(panel)
+    return
+  }
+  panel.append(element('p', `Вопрос ${index + 1} из ${deck.length}`, 'quiet'), element('h2', item.question))
+  const options = historyQuiz.options ??= makeTicket(item.options, item.options.length)
+  const choices = element('div', '', 'history-options')
+  for (const option of options) {
+    const control = button(option, () => {
+      historyQuiz.choice = option
+      if (option === item.correct) historyQuiz.correct++
+      render(false)
+      main.querySelector('.history-feedback').focus()
+    }, 'secondary')
+    if (choice !== null) {
+      control.disabled = true
+      if (option === item.correct) control.classList.add('correct-option')
+      else if (option === choice) control.classList.add('wrong-option')
+    }
+    choices.append(control)
+  }
+  panel.append(choices)
+  if (choice !== null) {
+    const feedback = element('div', '', 'history-feedback')
+    feedback.tabIndex = -1
+    feedback.setAttribute('role', 'status')
+    feedback.append(element('strong', choice === item.correct ? 'Верно' : 'Правильный ответ: ' + item.correct),
+      element('p', item.explanation))
+    panel.append(feedback, button(index + 1 === deck.length ? 'Показать результат' : 'Следующий вопрос', () => {
+      historyQuiz.index++
+      historyQuiz.choice = null
+      historyQuiz.options = null
+      render()
+    }))
+  }
+  main.append(panel)
+}
+
+function historyOral(subject, section, selected, questions) {
+  const card = questions.find(item => item.id === selected)
+  const path = 'history/oral/' + section
+  if (card) {
+    const chapter = subject.cards.find(item => item.id === card.section)
+    const panel = element('article', '', 'sheet')
+    panel.append(element('p', chapter.answer[0].paragraphs[card.topic - 1], 'quiet'),
+      element('h2', card.question), englishSection('Показать пример ответа', card.answer, true))
+    panel.append(link('К списку вопросов', path, 'secondary'))
+    main.append(panel)
+    return
+  }
+  main.append(element('p', 'Ответь своими словами, затем сравни с примером. На зачёте преподаватель может сформулировать вопрос иначе.'))
+  const random = questions[Math.floor(Math.random() * questions.length)]
+  main.append(link('Случайный вопрос', path + '/' + random.id, 'primary'))
+  for (const chapter of subject.cards) {
+    const rows = questions.filter(item => item.section === chapter.id)
+    if (rows.length === 0) continue
+    const list = element('ul', '', 'index')
+    for (const item of rows) {
+      const row = element('li')
+      const entry = link('', path + '/' + item.id)
+      entry.append(element('span', item.question), element('span', chapter.answer[0].paragraphs[item.topic - 1], 'quiet'))
+      row.append(entry)
+      list.append(row)
+    }
+    main.append(element('h2', chapter.question), list)
+  }
+}
+
+function historyScreen(subject, mode, section, selected) {
+  if (mode !== 'quiz' && mode !== 'oral') {
+    heading(subject.title, 'home', 'Предметы')
+    const menu = element('nav', '', 'menu history-menu')
+    menu.setAttribute('aria-label', 'Способы подготовки по истории')
+    menu.append(link('Тест', 'history/quiz', 'primary'), link('Ответ на вопрос', 'history/oral', 'secondary'))
+    main.append(menu)
+    return
+  }
+  const title = mode === 'quiz' ? 'Тест' : 'Ответ на вопрос'
+  const validSection = section === 'all' || subject.cards.some(item => item.id === section)
+  heading(title, validSection ? 'history/' + mode : 'history', validSection ? 'Выбор раздела' : 'Отечественная история')
+  if (!validSection) {
+    historyChoices(subject, mode)
+    return
+  }
+  const bank = historyPractice[mode]
+  const questions = section === 'all' ? bank : bank.filter(item => item.section === section)
+  if (mode === 'quiz') historyTest(section, questions)
+  else historyOral(subject, section, selected, questions)
+}
+
 function render(resetScroll = true) {
   const [id, mode, card, action] = location.hash.slice(1).split('/')
   const subject = subjects.find(item => item.id === id)
   if (mode !== 'training') training = null
   if (mode !== 'exam') exam = null
+  if (id !== 'history' || mode !== 'quiz' || !card) historyQuiz = null
   main.replaceChildren()
   if (id === 'backup') backup()
   else if (!subject) home()
   else if (id === 'english') englishScreen(subject, mode, card, action === 'edit')
+  else if (id === 'history') historyScreen(subject, mode, card, action)
   else if (mode === 'all' && subject.cards.some(item => item.id === card)) all(subject, card)
   else if (Object.hasOwn(modes, mode)) {
     heading(modes[mode], id, subject.title)
@@ -568,11 +687,13 @@ async function prepareOffline() {
 
 async function start() {
   try {
-    subjects = await Promise.all(subjectIds.map(async id => {
+    const resources = await Promise.all([...subjectIds, 'history-practice'].map(async id => {
       const result = await fetch(new URL(`./data/${id}.json`, import.meta.url))
       if (!result.ok) throw new Error('Материалы недоступны')
       return result.json()
     }))
+    subjects = resources.slice(0, subjectIds.length)
+    historyPractice = resources.at(-1)
   } catch {
     main.replaceChildren(element('h1', 'Материалы не загрузились'),
       button('Попробовать ещё раз', () => location.reload()))

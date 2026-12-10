@@ -1,0 +1,331 @@
+{
+  "id": "english",
+  "title": "Английский",
+  "source": "Английский — подготовка к зачёту 28 декабря.docx",
+  "notes": [
+    "С. И. Гарагуля. Английский язык в сфере информационных систем и технологий. Москва, КноРус, 2020. ISBN 978-5-406-07323-0.",
+    "Номера после «PDF» соответствуют порядку страниц в приложенном файле, включая обложку."
+  ],
+  "cards": [
+    {
+      "id": "english-1",
+      "question": "1A · Information Technology",
+      "source": "Unit 1, Section 3 · с. 22–24 · PDF 23–25",
+      "answer": [
+        {
+          "title": "Пересказ · 14 предложений",
+          "paragraphs": [
+            "Information technology is about using computers, software and networks to work with data. Simple programs let people work with files at home and in the office. A database keeps records in order. Different programs can use the same data from one database. Networks make it easy to find, copy and send documents.",
+            "A digital document can contain text, pictures, sound or video. People can edit it and view it on different devices. Managing documents that keep changing is a challenge for digital libraries. Computers can also process data automatically. They can do complex calculations, sort data and test models.",
+            "Some programs can turn speech into text or show data as a picture. This helps people understand information and solve problems. Some information systems serve the public, while others are built for organisations. Within an organisation, these systems can help managers or support everyday services."
+          ]
+        },
+        {
+          "title": "Перевод на русский",
+          "paragraphs": [
+            "Информационные технологии — это использование компьютеров, программ и сетей для работы с данными. Простые программы позволяют людям работать с файлами дома и в офисе. База данных помогает упорядочить записи. Разные программы могут использовать одни и те же данные из одной базы. Благодаря сетям документы легко находить, копировать и отправлять.",
+            "Цифровой документ может содержать текст, изображения, звук или видео. Его можно редактировать и просматривать на разных устройствах. Управление постоянно меняющимися документами — сложная задача для цифровых библиотек. Компьютеры также могут обрабатывать данные автоматически. Они могут выполнять сложные вычисления, сортировать данные и проверять модели.",
+            "Некоторые программы могут преобразовывать речь в текст или представлять данные наглядно. Это помогает людям понимать информацию и решать задачи. Одни информационные системы предназначены для широкой публики, другие создаются для организаций. Внутри организации такие системы помогают руководителям или обеспечивают повседневную работу служб."
+          ]
+        },
+        {
+          "title": "Словарь",
+          "paragraphs": [
+            "process data — обрабатывать данные · database — база данных · record — запись · retrieve — извлекать, находить · multimedia — мультимедиа · calculation — вычисление · visualisation — визуализация · public information service — общедоступная информационная служба"
+          ]
+        },
+        {
+          "title": "Опорные слова",
+          "paragraphs": [
+            "IT → files and databases → digital documents → automatic processing → public and organisational systems"
+          ]
+        },
+        {
+          "title": "Вопросы для тренировки",
+          "paragraphs": [
+            "What does IT help us do? It helps us process and share data.",
+            "Why do we use databases? They organise records and let different programs use the same data.",
+            "What can a digital document contain? It can contain text, pictures, sound or video.",
+            "What can computers do automatically? They can calculate, sort data and test models.",
+            "Who uses information systems? The public and organisations use them."
+          ]
+        },
+        {
+          "title": "Оригинал из учебника",
+          "paragraphs": [
+            "Оригинал · Unit 1, Section 3 · с. 22–24 · PDF 23–25",
+            "Information technology, or IT, is the technology involving the development, maintenance, and use of computer systems, software, and networks for the processing and distribution of data. Information technology has made the major contribution of opening up the use of computer technology to people other than computer professionals. Interactive applications in the office and home have been made possible by the development of easy-to-use software products for the creation, maintenance, manipulation, and querying of files and records. The database has become a central organizing framework for many information systems, taking advantage of the concept of data independence, which allows data sharing among diverse applications.",
+            "Modern information systems also bring new efficiency to the organization, retrieval, and dissemination of recorded information. The control of the world’s information store has been truly revolutionized, revealing its diversity in hitherto unattainable detail. Information services provide mechanisms to locate documents nearly instantaneously and to copy and move them electronically. Access to information resources on electronic networks permits the accumulation of highly individualized personal or corporate collections in analog or digital form or a combination of both.",
+            "Information technology forces an extension of the traditional concept of the document as a fixed, printed object to include bodies of multimedia information. Because of their digital form, these objects are easy to manipulate; they are split into parts, recombined with others, reformatted from one medium to another, annotated in real time by people or machines, and readied for display in many different formats on various devices. Control of these “living” documents, which are expected to become one of the most common units of the digital information universe, is one of the challenges for the emerging virtual library of the humankind.",
+            "An equally significant new dimension of modern information systems lies in their ability to manipulate information automatically. This capacity is the result of representing symbolic information in digital form. Computer-based information systems are able to perform calculations, analyses, classifications, and correlations at levels of complexity and efficiency far exceeding human capabilities. They can simulate the performance of logical and mathematical models of physical processes and situations under diverse conditions. Powerful information-transforming technologies now available or under development — data or text to graphics, speech to printed text, one natural language to another — broaden the availability of information and enhance human problem-solving capabilities.",
+            "Computer visualization is dramatically altering methods of data interpretation by scientists; geographic information systems help drivers of the latest automobiles navigate cities; and interactive applications of networked multimedia computers may, for some, replace newspapers, compete with commercial broadcast television, and give new dimensions to the future of education and training at all levels of society.",
+            "Information systems applications are motivated by a desire to augment the mental information-processing functions of humans or to find adequate substitutes for them. Their effects have already been felt prominently in three domains: the economy, the governance of society, and the milieu of individual existence.",
+            "Information systems may be divided into two categories: organizational systems and public information utilities. Information systems in formal organizations may be further distinguished according to their main purpose: support of managerial and administrative functions or support of operations and services. The former serve internal functions of the organizations, while the latter support the purposes for which these organizations exist [D. Hoiberg. Students’ Britannica]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english-2",
+      "question": "1B · Information Technology as an Academic Discipline",
+      "source": "Unit 1, Section 3 · с. 25–26 · PDF 26–27",
+      "answer": [
+        {
+          "title": "Пересказ · 14 предложений",
+          "paragraphs": [
+            "The term IT has two meanings. In everyday language, it can mean computing in general. At university, it can mean a degree programme that prepares students for work in IT. These programmes grew out of the everyday needs of businesses and other organisations.",
+            "Schools, companies and government offices need computer systems that work well. They also need to keep their systems safe and up to date. IT staff help people when they have computer problems. They choose suitable equipment and software. They install software and adapt it to the way an organisation works.",
+            "An IT degree combines basic theory with practical skills. Students learn to manage IT resources and represent users’ needs. They also learn to judge how useful new technologies might be. After graduation, they can work in IT, move into leadership or continue their studies. Organisations depend on computers, so they need people with these skills."
+          ]
+        },
+        {
+          "title": "Перевод на русский",
+          "paragraphs": [
+            "У термина «ИТ» два значения. В повседневной речи он может обозначать компьютерную сферу в целом. В университете он может обозначать программу обучения, которая готовит студентов к работе в ИТ. Такие программы возникли из повседневных потребностей компаний и других организаций.",
+            "Школам, компаниям и государственным учреждениям нужны компьютерные системы, которые хорошо работают. Эти системы также нужно защищать и обновлять. ИТ-специалисты помогают людям, когда у них возникают проблемы с компьютерами. Они выбирают подходящее оборудование и программы. Они устанавливают программы и настраивают их под работу организации.",
+            "Учебная программа по ИТ сочетает основы теории с практическими навыками. Студенты учатся управлять ИТ-ресурсами и представлять интересы пользователей. Они также учатся оценивать, насколько полезными могут оказаться новые технологии. После выпуска они могут работать в ИТ, перейти на руководящие должности или продолжить учёбу. Организации зависят от компьютеров, поэтому им нужны люди с такими навыками."
+          ]
+        },
+        {
+          "title": "Словарь",
+          "paragraphs": [
+            "degree programme — программа высшего образования · practical skills — практические навыки · keep up to date — своевременно обновлять · equipment — оборудование · install — устанавливать · adapt — настраивать под нужды · user needs — потребности пользователей · graduate — выпускник"
+          ]
+        },
+        {
+          "title": "Опорные слова",
+          "paragraphs": [
+            "two meanings → organisations → secure systems → support users → theory and practice → after graduation"
+          ]
+        },
+        {
+          "title": "Вопросы для тренировки",
+          "paragraphs": [
+            "What does IT mean at university? It can mean a degree programme that prepares students for IT work.",
+            "Why do organisations need IT staff? They need people to manage systems and help users.",
+            "What do IT specialists install? They install and adapt software.",
+            "What does an IT degree combine? It combines theory with practical skills.",
+            "What can graduates do next? They can work in IT or continue their studies."
+          ]
+        },
+        {
+          "title": "Оригинал из учебника",
+          "paragraphs": [
+            "Оригинал · Unit 1, Section 3 · с. 25–26 · PDF 26–27",
+            "Information technology is a label that has two meanings. In the broadest sense, the term information technology is often used to refer to all of computing. In academia, it refers to undergraduate degree programmes that prepare students to meet the computer technology needs of business, government, schools, and other organizations.",
+            "IT is a new and rapidly growing field that started as a response to the practical, everyday needs of business and other organizations. Today, organizations of every kind are dependent on information technology. They need to have appropriate systems in place. These systems must work properly, be secure, and upgraded. Employees throughout an organization require support from IT staff who understand computer systems and their software and are committed to solving whatever computer-related problems they might have. Graduates of information technology programmes address these needs.",
+            "Degree programmes in information technology arose because degree programmes in the other computing disciplines were not producing an adequate supply of graduates capable of handling these very real needs. IT programmes exist to produce graduates who possess the right combination of knowledge and practical, hands-on expertise to take care of both an organization’s information technology infrastructure and the people who use it. IT specialists assume responsibility for selecting hardware and software products appropriate for an organization, integrating those products with organizational needs and infrastructure, and installing, customizing, and maintaining those applications for the organization’s computer users.",
+            "IT is a more applied computing discipline rather than being strictly theoretical in nature. Specifically, IT focuses on meeting the needs of users within an organizational and societal context performing the following for computing technologies: selection, creation, application, integration and administration.",
+            "IT programmes aim to provide IT graduates with the skills and knowledge to take on appropriate professional positions in information technology upon graduation and grow into leadership positions or pursue research or graduate studies in the field. Specifically, within four years of graduation a student should be able to:",
+            "1. explain and apply appropriate information technologies and employ appropriate methodologies to help an individual or organization achieve its goals and objectives;",
+            "2. function as a user advocate;",
+            "3. manage the information technology resources of an individual or organization;",
+            "4. anticipate the changing direction of information technology and evaluate and communicate the likely utility of new technologies to an individual or organization;",
+            "5. understand and contribute to the scientific, mathematical and theoretical foundations on which information technologies are built;",
+            "6. live and work as a contributing member of society.",
+            "Some people question whether IT programmes are a passing fad. Others ask if IT programmes are too technical in nature to deserve the status of an academic discipline. People asked similar questions about computer science (CS) more than thirty years ago yet, after a number of years, the great majority of colleges and universities began to offer CS degrees. We may well see similar results with respect to IT. IT degree programmes address an important need that is widespread throughout society. To the extent that organizations rely on computer technology, the IT discipline has a key role to play [Association for Computing Machinery]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english-3",
+      "question": "2A · IT Career Pathways",
+      "source": "Unit 2, Section 3 · с. 51–53 · PDF 52–54",
+      "answer": [
+        {
+          "title": "Пересказ · 14 предложений",
+          "paragraphs": [
+            "Many areas, from education to health care, depend on IT. The text describes four career paths. The first is network systems. Network specialists design, test and manage networks. Telecommunications specialists set up systems that carry voice and data.",
+            "The second path is information support and services. People in this area set up IT systems and help users with technical problems. Database administrators organise data, make sure it is protected, and plan backups.",
+            "The third path is programming and software development. People in this field build and maintain software. They need to understand operating systems and programming languages. The fourth path is interactive media. Web developers design and build sites. Webmasters look after technical issues such as how quickly a site loads."
+          ]
+        },
+        {
+          "title": "Перевод на русский",
+          "paragraphs": [
+            "Многие сферы, от образования до здравоохранения, зависят от ИТ. В тексте описаны четыре карьерных направления. Первое — компьютерные сети. Специалисты по сетям проектируют, тестируют и администрируют сети. Специалисты по телекоммуникациям налаживают работу систем передачи голоса и данных.",
+            "Второе направление — информационная поддержка и услуги. Специалисты этой области внедряют ИТ-системы и помогают пользователям решать технические проблемы. Администраторы баз данных организуют данные, следят за их защитой и планируют резервное копирование.",
+            "Третье направление — программирование и разработка ПО. Специалисты этой области создают и обслуживают программы. Им нужно разбираться в операционных системах и языках программирования. Четвёртое направление — интерактивные медиа. Веб-разработчики проектируют и создают сайты. Веб-мастера следят за техническими вопросами, например за скоростью загрузки сайта."
+          ]
+        },
+        {
+          "title": "Словарь",
+          "paragraphs": [
+            "career path — карьерное направление · network — сеть · telecommunications — телекоммуникации · technical support — техническая поддержка · database administrator — администратор базы данных · backup — резервная копия · maintain — обслуживать · webmaster — веб-мастер"
+          ]
+        },
+        {
+          "title": "Опорные слова",
+          "paragraphs": [
+            "four paths → networks → information support → databases → software → interactive media"
+          ]
+        },
+        {
+          "title": "Вопросы для тренировки",
+          "paragraphs": [
+            "What are the four IT career paths? They are networks, information support, software development and interactive media.",
+            "What do network specialists do? They design, test and manage networks.",
+            "Who looks after databases and backups? Database administrators do.",
+            "What do people in software development need to know? They need to know operating systems and programming languages.",
+            "What does a webmaster look after? A webmaster looks after technical issues on a site."
+          ]
+        },
+        {
+          "title": "Оригинал из учебника",
+          "paragraphs": [
+            "Оригинал · Unit 2, Section 3 · с. 51–53 · PDF 52–54",
+            "Information technology is the driving force of business, education, entertainment, health care and government. IT is about combining the power of computing with the study of managerial know-how and social issues to effectively solve problems and to creatively research future IT solutions. Information technology careers are divided into four pathways: network systems, information support and services, programming and software development and interactive media.",
+            "If you like working with your hands and solving computer challenges, network systems may be your career. Because networks are configured in many ways, network systems and data communications analysts are needed to design, test, evaluate, and manage systems, such as local area networks, wide area networks, the Internet, Intranets, and other data communications systems. People with expertise in network systems are in high demand for a variety of positions in organizations of all sizes and types. Telecommunications specialists focus on the interaction between computer and communications equipment. These workers design voice and data communication systems, supervise the installation of the systems, provide maintenance and other services.",
+            "Careers in information support and services involve IT deployment, including implementing computer systems and software, providing technical assistance and managing information systems. With the Internet and electronic businesses generating large volumes of data, there is a growing need to be able to store, manage, and extract data effectively. Database administrators work with database management systems software and determine the ways to organize and store data. Data integrity, backup systems, and database security have become important aspects of the job of database administrators.",
+            "Careers in programming and software development involve the design, development, implementation and maintenance of computer systems and software, requiring knowledge of computer operating systems, programming languages and software development. While many of the career opportunities in this area are in software companies, large organizations of other types, such as financial services and business, also offer many opportunities. Computer scientists work as theorists, researchers, or inventors. Those employed by academic institutions work in areas ranging from complexity theory to programming-language design. Their counterparts in the private industry carry out tasks such as developing specialized languages or information technologies, designing programming tools or knowledge-based systems, and computer games.",
+            "Careers in interactive media involve creating, designing and producing interactive, multimedia products and services, including development of digitally-generated or computer-enhanced media used in business, training, entertainment, communications and marketing. Organizations of all types and sizes use digital media (World Wide Web, CD-ROM, DVD) to communicate with existing and potential customers, track transactions, and collaborate with colleagues. Interactive media experts can find employment opportunities in different organizations, doing work such as creating e-business auction websites that allow people around the world to buy and sell items in real-time. Webmasters are responsible for all technical aspects of a website, including performance issues, such as speed of access, and for approving the content of the site. Internet developers or web developers, also called web designers, are responsible for day-to-day site creation and design [G. May, J. Gourneya. Information Technology Career Guide]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english-4",
+      "question": "2B · Software Developers",
+      "source": "Unit 2, Section 3 · с. 54–55 · PDF 55–56",
+      "answer": [
+        {
+          "title": "Пересказ · 13 предложений",
+          "paragraphs": [
+            "Software developers help create programs from the first idea to the final release. First, they find out how people will use the software. They decide what the program must do and how fast and secure it should be. Then they design the program. They may work with programmers or write the code themselves.",
+            "Testing can show that a program is hard to use. The developers can then change the design and fix the problem. After release, they may maintain and update the software.",
+            "Application developers make programs such as word processors and games. Systems developers build operating systems and the interfaces people use to control devices. Software projects usually involve teamwork. A project manager checks progress, deadlines and costs. Knowing current tools and programming languages can help developers find work."
+          ]
+        },
+        {
+          "title": "Перевод на русский",
+          "paragraphs": [
+            "Разработчики ПО участвуют в создании программ от первой идеи до выпуска. Сначала они выясняют, как люди будут пользоваться программой. Они решают, что программа должна делать, насколько быстро она должна работать и как хорошо должна быть защищена. Затем они проектируют программу. Они могут работать с программистами или писать код сами.",
+            "Тестирование может показать, что пользоваться программой неудобно. Тогда разработчики могут изменить проект и устранить проблему. После выпуска они могут обслуживать и обновлять программу.",
+            "Разработчики приложений создают программы, например текстовые редакторы и игры. Разработчики системного ПО создают операционные системы и интерфейсы, через которые люди управляют устройствами. Проекты по разработке ПО обычно требуют командной работы. Руководитель проекта следит за ходом работы, сроками и расходами. Знание современных инструментов и языков программирования помогает разработчикам найти работу."
+          ]
+        },
+        {
+          "title": "Словарь",
+          "paragraphs": [
+            "release — выпуск · requirement — требование · performance — производительность · fix a problem — устранить проблему · word processor — текстовый редактор · operating system — операционная система · interface — интерфейс · deadline — крайний срок"
+          ]
+        },
+        {
+          "title": "Опорные слова",
+          "paragraphs": [
+            "user needs → design → code → tests → release and updates → applications and systems → teamwork"
+          ]
+        },
+        {
+          "title": "Вопросы для тренировки",
+          "paragraphs": [
+            "What do developers do first? They find out what users need.",
+            "Do developers always write code themselves? It depends on the company. They may work with programmers.",
+            "What happens if a program is hard to use? Developers can change the design and fix the problem.",
+            "What is an example of application software? A word processor is one example.",
+            "What does a project manager check? A project manager checks progress, deadlines and costs."
+          ]
+        },
+        {
+          "title": "Оригинал из учебника",
+          "paragraphs": [
+            "Оригинал · Unit 2, Section 3 · с. 54–55 · PDF 55–56",
+            "Software developers are the creative minds behind computer programs. They are in charge of the entire development process for a software program. They may begin by asking how the customer plans to use the software. They must identify the core functionality that users need from software programs. Software developers must also determine user requirements that are unrelated to the functionality of software, such as the level of security and performance needs. They design the program and then give instructions to programmers, who write computer code and test it. If the program does not work as expected or if testers find it too difficult to use, software developers go back to the design process to fix the problems or improve the program. After the program is released to the customer, a developer may perform upgrades and maintenance.",
+            "Developers usually work closely with computer programmers. However, in some companies, developers write code themselves instead of giving instructions to the programmers.",
+            "Developers who supervise a software project from the planning stages through implementation sometimes are called information technology (IT) project managers. These workers monitor the project’s progress to ensure that it meets deadlines, standards, and cost targets. IT project managers who plan and direct an organization’s IT department or IT policies are included in the profile on computer and information systems managers.",
+            "The following are the examples of types of software developers. Applications software developers design computer applications, such as word processors and games, for consumers. They may create custom software for a specific customer or commercial software to be sold to the general public. Some applications software developers create complex databases for organizations. They also create programs that people use over the Internet and within a company’s Intranet.",
+            "Systems software developers create the systems that keep computers functioning properly. These could be operating systems for computers that the general public buys or systems built specifically for an organization. Systems software developers also build the system’s interface, which is what allows users to interact with the computer. Systems software developers create the operating systems that control most of the consumer electronics in use today, including the systems in phones or cars. Many software developers work for firms that deal in computer systems design and related services firms or for software publishers. Some systems developers work in computer and electronic product manufacturing industries.",
+            "In general, software development is a collaborative process, and developers work on teams with others who also contribute to designing, developing, and programming successful software. However, some developers telecommute (work away from the office). Software developers can advance to become IT project managers, also called computer and information systems managers, a position in which they oversee the software development process.",
+            "Job prospects will be the best for applicants with knowledge of the most up-to-date programming tools and for those who are proficient in one or more programming languages [Duties of Software Developers]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english-5",
+      "question": "3A · Types of Computers",
+      "source": "Unit 3, Section 3 · с. 79–81 · PDF 80–82",
+      "answer": [
+        {
+          "title": "Пересказ · 14 предложений",
+          "paragraphs": [
+            "Computers come in different sizes and serve different purposes. Large organisations, such as banks, use mainframes. A mainframe can serve many terminals in different places. Desktop computers are common for everyday work. A typical desktop has a system unit, a monitor, a keyboard and a mouse.",
+            "A standalone computer works on its own. Networked computers can share files and devices such as printers. A laptop is easy to carry and has a built-in screen, keyboard and touchpad. It can be harder to upgrade than a desktop.",
+            "People control a tablet by touching its screen. They can use it to browse the web, play games or watch videos. A personal digital assistant is a small handheld computer for things like calendars and contacts. Smartphones combine phone functions with many of the features of a personal digital assistant. They can also be used for navigation, photos and the web."
+          ]
+        },
+        {
+          "title": "Перевод на русский",
+          "paragraphs": [
+            "Компьютеры бывают разных размеров и служат разным целям. Крупные организации, например банки, используют мейнфреймы. Мейнфрейм может обслуживать много терминалов в разных местах. Настольные компьютеры часто используют для повседневной работы. У обычного настольного компьютера есть системный блок, монитор, клавиатура и мышь.",
+            "Автономный компьютер работает самостоятельно. Компьютеры, подключённые к сети, могут совместно использовать файлы и устройства, например принтеры. Ноутбук легко носить с собой, у него есть встроенный экран, клавиатура и тачпад. Модернизировать его может быть сложнее, чем настольный компьютер.",
+            "Планшетом управляют, касаясь его экрана. На нём можно пользоваться интернетом, играть или смотреть видео. Карманный персональный компьютер — небольшое портативное устройство для таких задач, как ведение календаря и списка контактов. Смартфоны объединяют функции телефона и многие возможности карманного компьютера. Их также можно использовать для навигации, съёмки и выхода в интернет."
+          ]
+        },
+        {
+          "title": "Словарь",
+          "paragraphs": [
+            "mainframe — мейнфрейм · terminal — терминал · desktop — настольный компьютер · standalone — автономный · networked — подключённый к сети · built-in — встроенный · touchscreen — сенсорный экран · personal digital assistant (PDA) — карманный персональный компьютер"
+          ]
+        },
+        {
+          "title": "Опорные слова",
+          "paragraphs": [
+            "size and purpose → mainframe → desktop → standalone or networked → laptop → tablet → PDA and smartphone"
+          ]
+        },
+        {
+          "title": "Вопросы для тренировки",
+          "paragraphs": [
+            "Who uses mainframes? Large organisations, such as banks, use them.",
+            "What can networked computers share? They can share files and devices like printers.",
+            "Why is a laptop easy to carry? It is portable and has a built-in screen and keyboard.",
+            "How do you control a tablet? You touch the screen.",
+            "What does a smartphone combine? It combines phone functions with features of a handheld computer."
+          ]
+        },
+        {
+          "title": "Оригинал из учебника",
+          "paragraphs": [
+            "Оригинал · Unit 3, Section 3 · с. 79–81 · PDF 80–82",
+            "There are many different types of computer systems. Some computer systems are very big because they are used to carry out large and complex tasks. Others are small and portable — small enough to put in your pocket.",
+            "Mainframe computers are used by large organisations such as banks, building societies, insurance companies, airlines and government departments. A mainframe may have thousands of terminals attached to it at geographically remote locations, and occupy an entire site with hundreds of disk drives and other hardware units. Frequently, the actual siting of a mainframe computer is kept secret to lessen the danger of a terrorist attack that could cause chaos to an organisation.",
+            "Personal/desktop computers, or general-purpose computers, are used by individuals for many reasons. Personal computers have various standard components such as a tower, monitor, keyboard, and mouse. Some users create and store documents, some play games, others create music, video and photographic content; the applications are endless. When these computers are used by only one person at a time, a person who is in control of the application software being used, providing any required data and using the processed results with no connection to any other resource, the computer and its use is referred to as being standalone. These computers can be often connected together in order to share data, programs and other resources such as a printer, application programs or the Internet connection. In these cases the computers are considered to be networked together.",
+            "Laptop computers or notebooks are many people’s preferred choice of computer because they offer the same processing capabilities as a desktop computer but are portable. Many families choose to buy a laptop instead of a desktop computer because they take up so little space, can be moved around the house depending on who is using it, and can be packed tidily away. A laptop computer has an inbuilt screen, keyboard and mouse pad, making it completely self-contained. Some people may choose to connect an external keyboard or mouse but leave them at home when using their laptop when they are out. Because a laptop is carefully designed to minimise necessary (physical) space, one problem is the ability to upgrade or add extra components. Tens of thousands of people carry laptops around every city every day. Like personal/desktop computers, laptops can be used as standalone computers or as networked computers.",
+            "Tablet computers are portable computers with slightly smaller screens than an average laptop. Their defining characteristic is that user interaction is all through touch. There is no mouse or keyboard. Users can swipe, drag and rotate icons on the screen to activate tasks, control the cursor and input data. The use of solid state flash memory means that these devices switch on and are ready for use very quickly. Tablets really exploit Wi-Fi technology because they are devices that many people will use for entertainment while on the move: reading newspapers and magazines; the Internet browsing; playing games; and watching TV programmes or films. This means that tablets need the fast Internet connection that downloading/streaming video/TV content demand. Tablets can run the same applications as laptops, so it would be possible to work on a word processed document or a spreadsheet for example. However, the virtual keyboard can be difficult to use for these tasks.",
+            "Personal digital assistants (PDAs) are small handheld computers with a touchscreen. Some have traditional keyboards behind or underneath the screen. Others display a keyboard on the screen. Some use handwriting recognition software to enter text. These machines have developed quickly from sophisticated diaries into small and powerful computers that include satellite navigation facilities (GPS), mobile phone capability and versions of application software that have a limited range of functions. Personal digital assistants are designed for organising information: diary, calendar, alarm, clock, address book, etc.",
+            "Smartphones are advanced mobile phones that are combined with the functions of a PDA, with, among other features: web browsers, high-resolution touch screens, GPS navigation and Wi-Fi access. They are often used as media players and cameras [Types and Components of Computer Systems. Collins.co.uk]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english-6",
+      "question": "My University",
+      "source": "Дополнительный топик для устного ответа",
+      "answer": [
+        {
+          "title": "Устный топик",
+          "paragraphs": [
+            "Hello, my name is [your name]. I study at [university] in [city]. I am in my [year] year. My degree programme is [programme].",
+            "It takes [number] years to complete. The language of instruction is [language]."
+          ]
+        },
+        {
+          "title": "Перевод на русский",
+          "paragraphs": [
+            "Здравствуйте, меня зовут [имя]. Я учусь в [университет] в городе [город]. Сейчас я на [номер] курсе. Моё направление — [направление].",
+            "Обучение длится [число] лет. Язык обучения — [язык]."
+          ]
+        },
+        {
+          "title": "Вопросы для тренировки",
+          "paragraphs": [
+            "Where do you study? What year are you in? What is your degree programme? How long is it? What is the language of instruction?"
+          ]
+        }
+      ]
+    }
+  ]
+}

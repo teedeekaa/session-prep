@@ -1,4 +1,5 @@
 import { createProgress, makeTicket, pickTraining, restoreProgress } from './study.mjs'
+import { mathSegments } from './math-format.mjs'
 
 const key = 'session-study-progress-v1'
 const subjectIds = ['analysis', 'algebra', 'english', 'history']
@@ -86,7 +87,15 @@ function answer(card) {
   if (card.source) content.append(element('p', card.source, 'quiet'))
   for (const section of card.answer) {
     content.append(element('h3', section.title))
-    for (const paragraph of section.paragraphs) content.append(element('p', paragraph))
+    for (const paragraph of section.paragraphs) {
+      const math = card.id.startsWith('analysis-') || card.id.startsWith('algebra-')
+      const parts = math ? mathSegments(paragraph) : [{ text: paragraph, formula: false }]
+      for (const part of parts) {
+        const block = element('p', part.text, part.formula ? 'formula' : '')
+        if (part.formula) block.tabIndex = 0
+        content.append(block)
+      }
+    }
   }
   return content
 }
@@ -140,29 +149,30 @@ function train(subject) {
     return
   }
   const article = prompt(card)
-  const actions = element('div', '', 'actions')
+  const panel = element('div', '', 'training-panel')
+  const actions = element('div', '', 'training-actions')
   const message = messageLine()
   article.append(status(card))
   if (revealed) {
     article.append(answer(card))
-    for (const [label, value, style] of [['Выучил', 'learned', 'primary'], ['Повторить', 'repeat', 'secondary']]) {
+    for (const [label, value] of [['Повторить', 'repeat'], ['Выучил', 'learned']]) {
       actions.append(button(label, () => {
         const next = current => ({ ...current, marks: { ...current.marks, [card.id]: value } })
         if (!save(next, message)) return
         training.card = pickTraining(subject.cards, progress.marks, card.id)
         training.revealed = false
         render()
-      }, style))
+      }, 'secondary'))
     }
   } else {
-    actions.append(button(card.prompts ? 'Показать темы раздела' : 'Показать ответ', () => {
+    actions.append(button('Показать ответ', () => {
       training.revealed = true
       render(false)
       main.querySelector('.answer').focus()
     }))
   }
-  article.append(actions, message)
-  main.append(article)
+  panel.append(actions, message)
+  main.append(article, panel)
 }
 
 function examScreen(subject) {

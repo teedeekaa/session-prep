@@ -1,9 +1,10 @@
 const prefix = 'session-offline-'
-const cacheName = prefix + 'v2'
+const cacheName = prefix + 'v3'
 const files = [
   './index.html',
   './manifest.webmanifest',
   './app/main.mjs',
+  './app/math-format.mjs',
   './app/study.mjs',
   './app/styles.css',
   './app/data/analysis.json',
